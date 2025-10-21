@@ -1,6 +1,9 @@
 /************************** 
  * Stroopmemory_Test *
  **************************/
+
+
+
 /**
  * Stroop Task with Reward/Punishment and Cued Recall
  * JavaScript/PsychoJS version for Pavlovia
@@ -20,6 +23,19 @@ let blockInstructComponents;
 let blockFeedbackComponents;
 let recallComponents;
 let confidenceComponents;
+
+// Declare all component variables
+let welcomeText, welcomeKey;
+let blockInstructText, blockInstructKey;
+let fixationText, fixationClock;
+let stroopText, faceImage, stroopKey, stroopClock, stroopResponse, stroopRT;
+let feedbackText, feedbackClock;
+let blankClock;
+let blockFeedbackText, blockFeedbackKey;
+let memoryInstructText, memoryInstructKey;
+let recallFaceImage, recallPromptText, recallColorKey, recallResponse;
+let confidenceFaceImage, confidencePromptText, confidenceScaleText, confidenceKey, confidenceRating;
+let finalFeedbackText, finalFeedbackKey;
 
 // Store info about the experiment session
 let expName = 'Stroop_Task';
@@ -219,9 +235,6 @@ function updateInfo() {
 // WELCOME ROUTINE
 // ============================================================================
 
-let welcomeText;
-let welcomeKey;
-
 function welcomeRoutineBegin() {
   return async function() {
     // Initialize welcome components
@@ -390,9 +403,6 @@ function blockInstructRoutineEnd() {
 // FIXATION ROUTINE
 // ============================================================================
 
-let fixationText;
-let fixationClock;
-
 function fixationRoutineBegin() {
   return async function() {
     fixationText = new visual.TextStim({
@@ -432,13 +442,6 @@ function fixationRoutineEnd() {
 // ============================================================================
 // STROOP TRIAL ROUTINE
 // ============================================================================
-
-let stroopText;
-let faceImage;
-let stroopKey;
-let stroopClock;
-let stroopResponse;
-let stroopRT;
 
 function stroopRoutineBegin() {
   return async function() {
@@ -562,9 +565,6 @@ function stroopRoutineEnd() {
 // FEEDBACK ROUTINE
 // ============================================================================
 
-let feedbackText;
-let feedbackClock;
-
 function feedbackRoutineBegin() {
   return async function() {
     let feedbackMsg;
@@ -616,8 +616,6 @@ function feedbackRoutineEnd() {
 // BLANK ROUTINE
 // ============================================================================
 
-let blankClock;
-
 function blankRoutineBegin() {
   return async function() {
     blankClock = new util.Clock();
@@ -643,9 +641,6 @@ function blankRoutineEnd() {
 // ============================================================================
 // BLOCK FEEDBACK ROUTINE
 // ============================================================================
-
-let blockFeedbackText;
-let blockFeedbackKey;
 
 function blockFeedbackRoutineBegin() {
   return async function() {
@@ -697,9 +692,6 @@ function blockFeedbackRoutineEnd() {
 // MEMORY TEST INSTRUCTIONS
 // ============================================================================
 
-let memoryInstructText;
-let memoryInstructKey;
-
 function memoryInstructionsRoutineBegin() {
   return async function() {
     // Shuffle recall trials
@@ -748,7 +740,7 @@ function memoryInstructionsRoutineEnd() {
 // BLOCK INSTRUCTION ROUTINE
 // ============================================================================
 
-let blockInstructText;
+let blockInstructKey;
 
 // ============================================================================
 // RECALL COLOR ROUTINE
@@ -756,10 +748,6 @@ let blockInstructText;
 
 let recallData = [];
 let currentRecallPair;
-let recallFaceImage;
-let recallPromptText;
-let recallColorKey;
-let recallResponse;
 
 function recallColorRoutineBegin() {
   return async function() {
@@ -825,12 +813,6 @@ function recallColorRoutineEnd() {
 // ============================================================================
 // CONFIDENCE RATING ROUTINE
 // ============================================================================
-
-let confidenceFaceImage;
-let confidencePromptText;
-let confidenceScaleText;
-let confidenceKey;
-let confidenceRating;
 
 function confidenceRoutineBegin() {
   return async function() {
@@ -915,9 +897,6 @@ function confidenceRoutineEnd() {
 // ============================================================================
 // FINAL FEEDBACK ROUTINE
 // ============================================================================
-
-let finalFeedbackText;
-let finalFeedbackKey;
 
 function finalFeedbackRoutineBegin() {
   return async function() {
