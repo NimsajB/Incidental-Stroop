@@ -982,22 +982,22 @@ psychoJS.start({
     {name: 'faces/face6.jpg', path: 'resources/faces/face6.jpg'},
     {name: 'faces/face7.jpg', path: 'resources/faces/face7.jpg'},
     {name: 'faces/face8.jpg', path: 'resources/faces/face8.jpg'},
-    {name: 'faces/face9.jpg', path: 'resources/faces/face9.jpg'},
-    {name: 'faces/face10.jpg', path: 'resources/faces/face10.jpg'},
-    {name: 'faces/face11.jpg', path: 'resources/faces/face11.jpg'},
-    {name: 'faces/face12.jpg', path: 'resources/faces/face12.jpg'},
-    {name: 'faces/face13.jpg', path: 'resources/faces/face13.jpg'},
-    {name: 'faces/face14.jpg', path: 'resources/faces/face14.jpg'},
-    {name: 'faces/face15.jpg', path: 'resources/faces/face15.jpg'},
-    {name: 'faces/face16.jpg', path: 'resources/faces/face16.jpg'},
-    {name: 'faces/face17.jpg', path: 'resources/faces/face17.jpg'},
-    {name: 'faces/face18.jpg', path: 'resources/faces/face18.jpg'},
-    {name: 'faces/face19.jpg', path: 'resources/faces/face19.jpg'},
-    {name: 'faces/face20.jpg', path: 'resources/faces/face20.jpg'},
-    {name: 'faces/face21.jpg', path: 'resources/faces/face21.jpg'},
-    {name: 'faces/face22.jpg', path: 'resources/faces/face22.jpg'},
-    {name: 'faces/face23.jpg', path: 'resources/faces/face23.jpg'},
-    {name: 'faces/face24.jpg', path: 'resources/faces/face24.jpg'}
+    {name: 'faces/face9.jpg', path: 'resources/faces/face9.jpg'}
+//    {name: 'faces/face10.jpg', path: 'resources/faces/face10.jpg'},
+//  {name: 'faces/face11.jpg', path: 'resources/faces/face11.jpg'},
+//    {name: 'faces/face12.jpg', path: 'resources/faces/face12.jpg'},
+//    {name: 'faces/face13.jpg', path: 'resources/faces/face13.jpg'},
+//    {name: 'faces/face14.jpg', path: 'resources/faces/face14.jpg'},
+//    {name: 'faces/face15.jpg', path: 'resources/faces/face15.jpg'},
+//    {name: 'faces/face16.jpg', path: 'resources/faces/face16.jpg'},
+//    {name: 'faces/face17.jpg', path: 'resources/faces/face17.jpg'},
+//    {name: 'faces/face18.jpg', path: 'resources/faces/face18.jpg'},
+//    {name: 'faces/face19.jpg', path: 'resources/faces/face19.jpg'},
+//    {name: 'faces/face20.jpg', path: 'resources/faces/face20.jpg'},
+//    {name: 'faces/face21.jpg', path: 'resources/faces/face21.jpg'},
+//    {name: 'faces/face22.jpg', path: 'resources/faces/face22.jpg'},
+//    {name: 'faces/face23.jpg', path: 'resources/faces/face23.jpg'},
+//    {name: 'faces/face24.jpg', path: 'resources/faces/face24.jpg'}
   ]
 }).then(() => {
   // Schedule the dialog and experiment flow
