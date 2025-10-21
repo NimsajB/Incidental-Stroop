@@ -10,6 +10,10 @@
  * Stroop Task with Reward/Punishment and Cued Recall
  * JavaScript/PsychoJS version for Pavlovia
  */
+/**
+ * Stroop Task with Reward/Punishment and Cued Recall
+ * JavaScript/PsychoJS version for Pavlovia
+ */
 
 import { core, data, sound, util, visual, hardware } from './lib/psychojs-2021.2.3.js';
 const { PsychoJS } = core;
