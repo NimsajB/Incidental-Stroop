@@ -2,7 +2,6 @@
  * Stroopmemory_Test *
  **************************/
 /**
-/**
  * Stroop Task with Reward/Punishment and Cued Recall
  * JavaScript/PsychoJS version for Pavlovia
  */
@@ -43,9 +42,25 @@ psychoJS.schedule(psychoJS.gui.DlgFromDict({
   title: expName
 }));
 
+// Schedule the experiment
+const waitForStart = psychoJS.scheduleCondition(
+  function() { return (psychoJS.gui && psychoJS.gui.dialogComponent && psychoJS.gui.dialogComponent.button === 'OK'); },
+  function() { 
+    psychoJS.experiment = new data.ExperimentHandler({
+      psychoJS: psychoJS,
+      name: expName,
+      extraInfo: expInfo
+    });
+    return Scheduler.Event.NEXT;
+  },
+  function() {
+    core.quit();
+    return Scheduler.Event.QUIT;
+  }
+);
+
 const flowScheduler = new Scheduler(psychoJS);
 const dialogCancelScheduler = new Scheduler(psychoJS);
-psychoJS.scheduleCondition(function() { return (psychoJS.gui.dialogComponent.button === 'OK'); }, flowScheduler, dialogCancelScheduler);
 
 // Flowchart of the experiment
 flowScheduler.add(updateInfo);
@@ -55,41 +70,16 @@ flowScheduler.add(welcomeRoutineBegin());
 flowScheduler.add(welcomeRoutineEachFrame());
 flowScheduler.add(welcomeRoutineEnd());
 
-// Add block loop
-const blocksLoop = new TrialHandler({
-  psychoJS: psychoJS,
-  nReps: 1,
-  method: TrialHandler.Method.RANDOM,
-  extraInfo: expInfo,
-  trialList: undefined,
-  name: 'blocks'
-});
-psychoJS.experiment.addLoop(blocksLoop);
-
-// Block loop will be populated with our block conditions
-flowScheduler.add(blocksLoopBegin(blocksLoop));
-flowScheduler.add(blocksLoopScheduler(blocksLoop));
-flowScheduler.add(blocksLoopEnd());
+// Block loop will be handled in blocksLoopScheduler
+flowScheduler.add(runBlocksLoop);
 
 // Memory test
 flowScheduler.add(memoryInstructionsRoutineBegin());
 flowScheduler.add(memoryInstructionsRoutineEachFrame());
 flowScheduler.add(memoryInstructionsRoutineEnd());
 
-// Recall loop
-const recallLoop = new TrialHandler({
-  psychoJS: psychoJS,
-  nReps: 1,
-  method: TrialHandler.Method.RANDOM,
-  extraInfo: expInfo,
-  trialList: undefined,
-  name: 'recall'
-});
-psychoJS.experiment.addLoop(recallLoop);
-
-flowScheduler.add(recallLoopBegin(recallLoop));
-flowScheduler.add(recallLoopScheduler(recallLoop));
-flowScheduler.add(recallLoopEnd());
+// Recall loop will be handled in recallLoopScheduler
+flowScheduler.add(runRecallLoop);
 
 // Final feedback
 flowScheduler.add(finalFeedbackRoutineBegin());
@@ -275,23 +265,13 @@ function welcomeRoutineEnd() {
 }
 
 // ============================================================================
-// BLOCK LOOP
+// BLOCK LOOP - Runs all blocks
 // ============================================================================
 
-function blocksLoopBegin(blocksLoop) {
+function runBlocksLoop() {
   return async function() {
-    // Setup the loop
-    blocksLoop.trialList = blocks;
-    blocksLoop.nReps = 1;
-    
-    return Scheduler.Event.NEXT;
-  };
-}
-
-function blocksLoopScheduler(blocksLoop) {
-  return async function() {
-    for (const thisBlock of blocksLoop) {
-      currentBlock = thisBlock;
+    for (let blockNum = 0; blockNum < blocks.length; blockNum++) {
+      currentBlock = blocks[blockNum];
       
       // Block instruction
       await blockInstructRoutineBegin()();
@@ -338,15 +318,29 @@ function blocksLoopScheduler(blocksLoop) {
   };
 }
 
-function blocksLoopEnd() {
+// ============================================================================
+// RECALL LOOP - Runs all recall trials
+// ============================================================================
+
+function runRecallLoop() {
   return async function() {
+    for (let i = 0; i < face_color_pairs.length; i++) {
+      currentRecallPair = face_color_pairs[i];
+      
+      // Color recall
+      await recallColorRoutineBegin()();
+      await recallColorRoutineEachFrame()();
+      await recallColorRoutineEnd()();
+      
+      // Confidence rating
+      await confidenceRoutineBegin()();
+      await confidenceRoutineEachFrame()();
+      await confidenceRoutineEnd()();
+    }
+    
     return Scheduler.Event.NEXT;
   };
 }
-
-// ============================================================================
-// BLOCK INSTRUCTION ROUTINE
-// ============================================================================
 
 let blockInstructText;
 let blockInstructKey;
@@ -751,50 +745,17 @@ function memoryInstructionsRoutineEnd() {
 }
 
 // ============================================================================
-// RECALL LOOP
+// BLOCK INSTRUCTION ROUTINE
 // ============================================================================
 
-let recallData = [];
-let currentRecallPair;
-
-function recallLoopBegin(recallLoop) {
-  return async function() {
-    recallLoop.trialList = face_color_pairs;
-    recallLoop.nReps = 1;
-    return Scheduler.Event.NEXT;
-  };
-}
-
-function recallLoopScheduler(recallLoop) {
-  return async function() {
-    for (const thisPair of face_color_pairs) {
-      currentRecallPair = thisPair;
-      
-      // Color recall
-      await recallColorRoutineBegin()();
-      await recallColorRoutineEachFrame()();
-      await recallColorRoutineEnd()();
-      
-      // Confidence rating
-      await confidenceRoutineBegin()();
-      await confidenceRoutineEachFrame()();
-      await confidenceRoutineEnd()();
-    }
-    
-    return Scheduler.Event.NEXT;
-  };
-}
-
-function recallLoopEnd() {
-  return async function() {
-    return Scheduler.Event.NEXT;
-  };
-}
+let blockInstructText;
 
 // ============================================================================
 // RECALL COLOR ROUTINE
 // ============================================================================
 
+let recallData = [];
+let currentRecallPair;
 let recallFaceImage;
 let recallPromptText;
 let recallColorKey;
@@ -1061,8 +1022,13 @@ psychoJS.start({
     {name: 'faces/face23.jpg', path: 'resources/faces/face23.jpg'},
     {name: 'faces/face24.jpg', path: 'resources/faces/face24.jpg'}
   ]
+}).then(() => {
+  // Schedule the dialog and experiment flow
+  psychoJS.gui.DlgFromDict({
+    dictionary: expInfo,
+    title: expName
+  }).then(() => {
+    // After dialog OK, run the flow
+    flowScheduler.start();
+  });
 });
-
-psychoJS.scheduleCondition(function() { return (psychoJS.gui.dialogComponent.button === 'OK'); }, flowScheduler, dialogCancelScheduler);
-
-dialogCancelScheduler.add(quitPsychoJS, '', false);
