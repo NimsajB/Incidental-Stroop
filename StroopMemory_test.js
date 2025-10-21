@@ -356,8 +356,8 @@ function runRecallLoop() {
   };
 }
 
-let blockInstructText;
-let blockInstructKey;
+//let blockInstructText;
+//let blockInstructKey;
 
 function blockInstructRoutineBegin() {
   return async function() {
