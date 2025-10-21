@@ -741,7 +741,7 @@ function memoryInstructionsRoutineEnd() {
 // BLOCK INSTRUCTION ROUTINE
 // ============================================================================
 
-let blockInstructKey;
+//let blockInstructKey;
 
 // ============================================================================
 // RECALL COLOR ROUTINE
