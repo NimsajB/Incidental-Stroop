@@ -2,18 +2,6 @@
  * Stroopmemory_Test *
  **************************/
 /**
- * Stroop Task with Reward/Punishment and Cued Recall
- * JavaScript/PsychoJS version for Pavlovia
- */
-
-/**
- * Stroop Task with Reward/Punishment and Cued Recall
- * JavaScript/PsychoJS version for Pavlovia
- */
-/**
- * Stroop Task with Reward/Punishment and Cued Recall
- * JavaScript/PsychoJS version for Pavlovia
- */
 /**
  * Stroop Task with Reward/Punishment and Cued Recall
  * JavaScript/PsychoJS version for Pavlovia
@@ -46,16 +34,8 @@ const psychoJS = new PsychoJS({
   debug: true
 });
 
-// Open window
-psychoJS.window = new visual.Window({
-  psychoJS: psychoJS,
-  name: 'window',
-  fullscr: false,
-  color: new util.Color([0, 0, 0]),
-  units: 'pix',
-  waitBlanking: true,
-  size: [1024, 768]
-});
+// Start will open the window
+// Window configuration will be set in psychoJS.start()
 
 // Schedule the experiment
 psychoJS.schedule(psychoJS.gui.DlgFromDict({
@@ -1086,8 +1066,3 @@ psychoJS.start({
 psychoJS.scheduleCondition(function() { return (psychoJS.gui.dialogComponent.button === 'OK'); }, flowScheduler, dialogCancelScheduler);
 
 dialogCancelScheduler.add(quitPsychoJS, '', false);
-
-psychoJS.start({
-  expName: expName,
-  expInfo: expInfo
-});
