@@ -3,7 +3,6 @@
  **************************/
 
 
-
 /**
  * Stroop Task with Reward/Punishment and Cued Recall
  * JavaScript/PsychoJS version for Pavlovia
@@ -24,7 +23,7 @@ let blockFeedbackComponents;
 let recallComponents;
 let confidenceComponents;
 
-// Declare all component variables
+// Declare all component variables (SINGLE declaration for entire script)
 let welcomeText, welcomeKey;
 let blockInstructText, blockInstructKey;
 let fixationText, fixationClock;
@@ -33,6 +32,8 @@ let feedbackText, feedbackClock;
 let blankClock;
 let blockFeedbackText, blockFeedbackKey;
 let memoryInstructText, memoryInstructKey;
+let recallData = [];
+let currentRecallPair;
 let recallFaceImage, recallPromptText, recallColorKey, recallResponse;
 let confidenceFaceImage, confidencePromptText, confidenceScaleText, confidenceKey, confidenceRating;
 let finalFeedbackText, finalFeedbackKey;
@@ -746,9 +747,6 @@ let blockInstructKey;
 // RECALL COLOR ROUTINE
 // ============================================================================
 
-let recallData = [];
-let currentRecallPair;
-
 function recallColorRoutineBegin() {
   return async function() {
     recallFaceImage = new visual.ImageStim({
@@ -1011,3 +1009,4 @@ psychoJS.start({
     flowScheduler.start();
   });
 });
+
