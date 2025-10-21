@@ -44,6 +44,13 @@ from psychopy import visual, core, event, data, gui
 import random
 import os
 
+from psychopy import visual, core, event, data, gui
+import random
+import os
+
+# Set working directory to script location
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 # ============================================================================
 # SETUP AND CONFIGURATION
 # ============================================================================
@@ -63,62 +70,37 @@ color_map = {'red': [1, -1, -1], 'blue': [-1, -1, 1],
              'green': [-1, 1, -1], 'yellow': [1, 1, -1]}
 
 # ============================================================================
-# EXPERIMENTAL DESIGN
+# EXPERIMENTAL DESIGN - BLOCKED
 # ============================================================================
 
 # 2x2 design: Reward vs Punishment × High vs Low magnitude
-conditions = [
-    {'type': 'reward', 'magnitude': 'high', 'correct_points': 10, 'incorrect_points': 0},
-    {'type': 'reward', 'magnitude': 'low', 'correct_points': 2, 'incorrect_points': 0},
-    {'type': 'punishment', 'magnitude': 'high', 'correct_points': 0, 'incorrect_points': -10},
-    {'type': 'punishment', 'magnitude': 'low', 'correct_points': 0, 'incorrect_points': -2}
+# Now organized into blocks
+blocks = [
+    {'type': 'reward', 'magnitude': 'high', 'correct_points': 10, 'incorrect_points': 0,
+     'name': 'High Reward', 'instruction': 'HIGH REWARD BLOCK\n\nYou can earn 10 points for each CORRECT response.\nIncorrect responses earn 0 points.\n\nPress SPACE to begin.'},
+    
+    {'type': 'reward', 'magnitude': 'low', 'correct_points': 2, 'incorrect_points': 0,
+     'name': 'Low Reward', 'instruction': 'LOW REWARD BLOCK\n\nYou can earn 2 points for each CORRECT response.\nIncorrect responses earn 0 points.\n\nPress SPACE to begin.'},
+    
+    {'type': 'punishment', 'magnitude': 'high', 'correct_points': 0, 'incorrect_points': -10,
+     'name': 'High Punishment', 'instruction': 'HIGH PUNISHMENT BLOCK\n\nYou will lose 10 points for each INCORRECT response.\nCorrect responses lose 0 points.\n\nPress SPACE to begin.'},
+    
+    {'type': 'punishment', 'magnitude': 'low', 'correct_points': 0, 'incorrect_points': -2,
+     'name': 'Low Punishment', 'instruction': 'LOW PUNISHMENT BLOCK\n\nYou will lose 2 points for each INCORRECT response.\nCorrect responses lose 0 points.\n\nPress SPACE to begin.'}
 ]
 
-# Create trial list: 6 Stroop trials per condition
-trials = []
-for condition in conditions:
-    for trial_num in range(6):
-        # Create congruent and incongruent trials
-        word = random.choice(colors)
-        ink_color = random.choice(colors)
-        
-        trials.append({
-            'condition_type': condition['type'],
-            'magnitude': condition['magnitude'],
-            'correct_points': condition['correct_points'],
-            'incorrect_points': condition['incorrect_points'],
-            'word': word,
-            'ink_color': ink_color,
-            'congruent': word == ink_color,
-            'correct_response': ink_color
-        })
-
-# Randomize trial order
-random.shuffle(trials)
+# Randomize block order
+random.shuffle(blocks)
 
 # ============================================================================
-# STIMULI PREPARATION
+# LOAD FACE IMAGES
 # ============================================================================
-
-# Text stimuli
-stroop_stim = visual.TextStim(win, height=60, font='Arial', bold=True)
-feedback_stim = visual.TextStim(win, height=40, color='white')
-instruction_stim = visual.TextStim(win, height=30, color='white', wrapWidth=900)
-fixation = visual.TextStim(win, text='+', height=50, color='white')
-
-# Neutral word for face presentation
-neutral_word = visual.TextStim(win, text='NEUTRAL', height=30, color='white', pos=(0, -200))
-
-# Face image stimulus (placeholder - you'll need actual face images)
-# Place face images (face1.jpg, face2.jpg, etc.) in a 'faces' folder
-face_stim = visual.ImageStim(win, size=[300, 400], pos=(0, 50))
 
 # Get the directory where this script is located
 script_dir = os.path.dirname(os.path.abspath(__file__))
 
-# Print current working directory and script directory for debugging
-print(f"Current working directory: {os.getcwd()}")
-print(f"Script directory: {script_dir}")
+# Text stimuli (initialize early for error messages)
+instruction_stim = visual.TextStim(win, height=30, color='white', wrapWidth=900)
 
 # Generate or load face images
 face_folder = os.path.join(script_dir, 'faces')
@@ -137,18 +119,63 @@ face_images = [os.path.join(face_folder, f) for f in os.listdir(face_folder)
                if f.endswith(('.jpg', '.png', '.jpeg'))]
 print(f"Found {len(face_images)} face images")
 
-if len(face_images) == 0:
-    instruction_stim.text = f"No face images found in:\n{face_folder}\n\nPlease add face images (.jpg, .png, or .jpeg) and restart.\n\nPress any key to exit."
+# Check if we have enough unique images (24 trials total)
+total_trials = len(blocks) * 6  # 4 blocks × 6 trials = 24
+if len(face_images) < total_trials:
+    instruction_stim.text = f"ERROR: Not enough face images!\n\nFound: {len(face_images)} images\nNeeded: {total_trials} images (one per trial)\n\nPlease add more face images to:\n{face_folder}\n\nPress any key to exit."
     instruction_stim.draw()
     win.flip()
     event.waitKeys()
     core.quit()
-else:
-    print(f"Face images found: {face_images}")
 
-# Assign faces to trials (ensure enough faces or repeat)
-for i, trial in enumerate(trials):
-    trial['face_image'] = face_images[i % len(face_images)]
+# Shuffle and select unique images for each trial
+random.shuffle(face_images)
+selected_faces = face_images[:total_trials]
+
+print(f"Using {len(selected_faces)} unique face images for the experiment")
+
+# ============================================================================
+# CREATE TRIALS WITH UNIQUE FACES
+# ============================================================================
+
+# Create trial list for each block: 6 Stroop trials per block
+face_index = 0
+for block in blocks:
+    block['trials'] = []
+    for trial_num in range(6):
+        # Create congruent and incongruent trials
+        word = random.choice(colors)
+        ink_color = random.choice(colors)
+        
+        block['trials'].append({
+            'word': word,
+            'ink_color': ink_color,
+            'congruent': word == ink_color,
+            'correct_response': ink_color,
+            'face_image': selected_faces[face_index]
+        })
+        face_index += 1
+    
+    # Randomize trial order within block
+    random.shuffle(block['trials'])
+
+# ============================================================================
+# STIMULI PREPARATION
+# ============================================================================
+
+# Text stimuli
+stroop_stim = visual.TextStim(win, height=60, font='Arial', bold=True, pos=(0, -150))
+feedback_stim = visual.TextStim(win, height=40, color='white')
+fixation = visual.TextStim(win, text='+', height=50, color='white')
+
+# Face image stimulus - appears ABOVE the word during Stroop
+face_stim = visual.ImageStim(win, size=[250, 333], pos=(0, 100))
+
+# Confidence rating stimuli
+confidence_prompt = visual.TextStim(win, text='How confident are you? (1=not at all, 7=very confident)', 
+                                   height=25, color='white', pos=(0, -250))
+confidence_scale = visual.TextStim(win, text='1    2    3    4    5    6    7', 
+                                  height=30, color='white', pos=(0, -200))
 
 # ============================================================================
 # DATA STORAGE
@@ -167,16 +194,16 @@ thisExp = data.ExperimentHandler(
     dataFileName=filename
 )
 
-# Store face-word associations for cued recall
-face_word_pairs = []
+# Store face-color associations for cued recall
+face_color_pairs = []
 
 # ============================================================================
-# INSTRUCTIONS
+# MAIN INSTRUCTIONS
 # ============================================================================
 
 instruction_text = """STROOP TASK
 
-You will see color words presented in colored ink.
+You will see color words presented in colored ink, along with a face image.
 
 Your task: Press the key corresponding to the INK COLOR, not the word.
 
@@ -188,10 +215,11 @@ Y = Yellow
 
 You have 3 seconds to respond.
 
+The experiment has 4 blocks with different point systems.
 You will earn or lose points based on your performance.
 
-After each response, you'll see a face with a word. 
-Try to remember which face goes with which word.
+IMPORTANT: Try to remember which face goes with which INK COLOR.
+You will be tested on this later.
 
 Press SPACE to begin."""
 
@@ -201,98 +229,140 @@ win.flip()
 event.waitKeys(keyList=['space'])
 
 # ============================================================================
-# MAIN STROOP TASK
+# MAIN STROOP TASK - BLOCKED
 # ============================================================================
 
 total_score = 0
+total_correct = 0
+total_trials = 0
 clock = core.Clock()
 
-for trial_num, trial in enumerate(trials):
-    # Add trial to experiment handler
-    thisExp.addData('trial_num', trial_num + 1)
-    thisExp.addData('condition_type', trial['condition_type'])
-    thisExp.addData('magnitude', trial['magnitude'])
-    thisExp.addData('word', trial['word'])
-    thisExp.addData('ink_color', trial['ink_color'])
-    thisExp.addData('congruent', trial['congruent'])
-    
-    # Fixation (500ms)
-    fixation.draw()
+for block_num, block in enumerate(blocks):
+    # Block instruction
+    instruction_stim.text = block['instruction']
+    instruction_stim.draw()
     win.flip()
-    core.wait(0.5)
+    event.waitKeys(keyList=['space'])
     
-    # Present Stroop stimulus
-    stroop_stim.text = trial['word'].upper()
-    stroop_stim.color = color_map[trial['ink_color']]
-    stroop_stim.draw()
+    # Variables for block feedback
+    block_correct = 0
+    block_total = 0
+    block_score_start = total_score
+    
+    for trial_num, trial in enumerate(block['trials']):
+        # Add trial to experiment handler
+        thisExp.addData('block_num', block_num + 1)
+        thisExp.addData('block_name', block['name'])
+        thisExp.addData('condition_type', block['type'])
+        thisExp.addData('magnitude', block['magnitude'])
+        thisExp.addData('trial_in_block', trial_num + 1)
+        thisExp.addData('word', trial['word'])
+        thisExp.addData('ink_color', trial['ink_color'])
+        thisExp.addData('congruent', trial['congruent'])
+        thisExp.addData('face_image', trial['face_image'])
+        
+        # Fixation (500ms)
+        fixation.draw()
+        win.flip()
+        core.wait(0.5)
+        
+        # Present Stroop stimulus WITH face image on same screen
+        face_stim.image = trial['face_image']
+        stroop_stim.text = trial['word'].upper()
+        stroop_stim.color = color_map[trial['ink_color']]
+        
+        face_stim.draw()
+        stroop_stim.draw()
+        win.flip()
+        
+        # Record response (3 second timeout)
+        clock.reset()
+        keys = event.waitKeys(maxWait=3.0, keyList=['r', 'b', 'g', 'y', 'escape'], timeStamped=clock)
+        
+        if keys:
+            response_key, rt = keys[0]
+            if response_key == 'escape':
+                core.quit()
+        else:
+            response_key = None
+            rt = None
+        
+        # Determine accuracy and points
+        key_to_color = {'r': 'red', 'b': 'blue', 'g': 'green', 'y': 'yellow'}
+        
+        if response_key and response_key in key_to_color:
+            response_color = key_to_color[response_key]
+            correct = response_color == trial['correct_response']
+        else:
+            correct = False
+        
+        # Update statistics
+        block_total += 1
+        total_trials += 1
+        if correct:
+            block_correct += 1
+            total_correct += 1
+        
+        # Calculate points earned/lost
+        if correct:
+            points_change = block['correct_points']
+        else:
+            points_change = block['incorrect_points']
+        
+        total_score += points_change
+        
+        # Store data
+        thisExp.addData('response_key', response_key)
+        thisExp.addData('response_color', key_to_color.get(response_key, 'none'))
+        thisExp.addData('rt', rt)
+        thisExp.addData('correct', correct)
+        thisExp.addData('points_change', points_change)
+        thisExp.addData('total_score', total_score)
+        
+        # Feedback (1 second)
+        if correct:
+            feedback_text = f"Correct! {points_change:+d} points"
+            feedback_color = 'green'
+        else:
+            feedback_text = f"Incorrect! {points_change:+d} points"
+            feedback_color = 'red'
+        
+        feedback_stim.text = f"{feedback_text}\nTotal Score: {total_score}"
+        feedback_stim.color = feedback_color
+        feedback_stim.draw()
+        win.flip()
+        core.wait(1.0)
+        
+        # Blank interval before next trial (1 second)
+        win.flip()
+        core.wait(1.0)
+        
+        # Store face-color pair for cued recall (store the INK COLOR, not the word)
+        face_color_pairs.append({
+            'face_image': trial['face_image'],
+            'ink_color': trial['ink_color'],
+            'word': trial['word']
+        })
+        
+        thisExp.nextEntry()
+    
+    # Block feedback
+    block_accuracy = (block_correct / block_total * 100) if block_total > 0 else 0
+    block_score_change = total_score - block_score_start
+    
+    block_feedback_text = f"""BLOCK {block_num + 1} COMPLETE
+
+Block: {block['name']}
+Accuracy: {block_correct}/{block_total} ({block_accuracy:.1f}%)
+Points this block: {block_score_change:+d}
+Total Score: {total_score}
+
+Press SPACE to continue."""
+    
+    instruction_stim.text = block_feedback_text
+    instruction_stim.draw()
     win.flip()
-    
-    # Record response (3 second timeout)
-    clock.reset()
-    keys = event.waitKeys(maxWait=3.0, keyList=['r', 'b', 'g', 'y', 'escape'], timeStamped=clock)
-    
-    if keys:
-        response_key, rt = keys[0]
-        if response_key == 'escape':
-            core.quit()
-    else:
-        response_key = None
-        rt = None
-    
-    # Determine accuracy and points
-    key_to_color = {'r': 'red', 'b': 'blue', 'g': 'green', 'y': 'yellow'}
-    
-    if response_key and response_key in key_to_color:
-        response_color = key_to_color[response_key]
-        correct = response_color == trial['correct_response']
-    else:
-        correct = False
-    
-    # Calculate points earned/lost
-    if correct:
-        points_change = trial['correct_points']
-    else:
-        points_change = trial['incorrect_points']
-    
-    total_score += points_change
-    
-    # Store data
-    thisExp.addData('response_key', response_key)
-    thisExp.addData('response_color', key_to_color.get(response_key, 'none'))
-    thisExp.addData('rt', rt)
-    thisExp.addData('correct', correct)
-    thisExp.addData('points_change', points_change)
-    thisExp.addData('total_score', total_score)
-    
-    # Feedback (1 second)
-    if correct:
-        feedback_text = f"Correct! {points_change:+d} points"
-        feedback_color = 'green'
-    else:
-        feedback_text = f"Incorrect! {points_change:+d} points"
-        feedback_color = 'red'
-    
-    feedback_stim.text = f"{feedback_text}\nTotal Score: {total_score}"
-    feedback_stim.color = feedback_color
-    feedback_stim.draw()
-    win.flip()
-    core.wait(1.0)
-    
-    # Present face with neutral word (5 seconds)
-    face_stim.image = trial['face_image']
-    face_stim.draw()
-    neutral_word.draw()
-    win.flip()
-    core.wait(5.0)
-    
-    # Store face-word pair for cued recall
-    face_word_pairs.append({
-        'face_image': trial['face_image'],
-        'word': trial['word']
-    })
-    
-    thisExp.addData('face_image', trial['face_image'])
-    thisExp.nextEntry()
+    event.waitKeys(keyList=['space'])
 
 # ============================================================================
 # CUED RECALL TASK
@@ -303,9 +373,10 @@ instruction_stim.text = """MEMORY TEST
 
 You will now see the faces again.
 
-For each face, type the COLOR WORD that appeared with it during the task.
+For each face, press the key for the INK COLOR that appeared with it.
+(Same keys as before: R, B, G, Y)
 
-Press ENTER after typing each word.
+Then rate your confidence from 1 to 7.
 
 Press SPACE to begin."""
 
@@ -313,79 +384,94 @@ instruction_stim.draw()
 win.flip()
 event.waitKeys(keyList=['space'])
 
-# Shuffle face-word pairs for recall
-random.shuffle(face_word_pairs)
+# Shuffle face-color pairs for recall
+random.shuffle(face_color_pairs)
 
-# Text input stimulus
-input_stim = visual.TextStim(win, text='', height=30, color='white', pos=(0, -250))
-prompt_stim = visual.TextStim(win, text='What word went with this face?', 
+# Stimuli for recall
+recall_prompt = visual.TextStim(win, text='What INK COLOR appeared with this face?', 
                                height=25, color='white', pos=(0, -200))
 
 recall_data = []
+key_to_color = {'r': 'red', 'b': 'blue', 'g': 'green', 'y': 'yellow'}
 
-for pair in face_word_pairs:
-    # Show face
+for pair in face_color_pairs:
+    # Show face and prompt
     face_stim.image = pair['face_image']
+    face_stim.pos = (0, 100)
     face_stim.draw()
-    prompt_stim.draw()
-    input_stim.text = ''
-    input_stim.draw()
+    recall_prompt.draw()
     win.flip()
     
-    # Collect typed response
-    response = ''
-    while True:
-        keys = event.getKeys()
-        for key in keys:
-            if key == 'return':
-                # Submit response
-                recall_correct = response.lower() == pair['word'].lower()
-                recall_data.append({
-                    'face': pair['face_image'],
-                    'correct_word': pair['word'],
-                    'response': response,
-                    'correct': recall_correct
-                })
-                
-                # Record to experiment handler
-                thisExp.addData('recall_face', pair['face_image'])
-                thisExp.addData('recall_correct_word', pair['word'])
-                thisExp.addData('recall_response', response)
-                thisExp.addData('recall_correct', recall_correct)
-                thisExp.nextEntry()
-                
-                break
-            elif key == 'backspace':
-                response = response[:-1]
-            elif key == 'escape':
-                core.quit()
-            elif len(key) == 1:
-                response += key
-        
-        if 'return' in [k for k in keys]:
-            break
-        
-        # Update display
-        face_stim.draw()
-        prompt_stim.draw()
-        input_stim.text = response
-        input_stim.draw()
-        win.flip()
+    # Collect color response
+    keys = event.waitKeys(keyList=['r', 'b', 'g', 'y', 'escape'])
+    if 'escape' in keys:
+        core.quit()
+    
+    response_key = keys[0]
+    response_color = key_to_color[response_key]
+    recall_correct = response_color == pair['ink_color']
+    
+    # Show confidence rating scale
+    face_stim.draw()
+    confidence_prompt.draw()
+    confidence_scale.draw()
+    win.flip()
+    
+    # Collect confidence rating (1-7)
+    conf_keys = event.waitKeys(keyList=['1', '2', '3', '4', '5', '6', '7', 'escape'])
+    if 'escape' in conf_keys:
+        core.quit()
+    
+    confidence = int(conf_keys[0])
+    
+    # Store recall data
+    recall_data.append({
+        'face': pair['face_image'],
+        'correct_color': pair['ink_color'],
+        'response_color': response_color,
+        'correct': recall_correct,
+        'confidence': confidence
+    })
+    
+    # Record to experiment handler
+    thisExp.addData('recall_face', pair['face_image'])
+    thisExp.addData('recall_correct_color', pair['ink_color'])
+    thisExp.addData('recall_word', pair['word'])
+    thisExp.addData('recall_response_color', response_color)
+    thisExp.addData('recall_correct', recall_correct)
+    thisExp.addData('recall_confidence', confidence)
+    thisExp.nextEntry()
 
 # ============================================================================
-# END OF EXPERIMENT
+# END OF EXPERIMENT - OVERALL FEEDBACK
 # ============================================================================
 
-# Calculate recall accuracy
+# Calculate overall performance metrics
+overall_accuracy = (total_correct / total_trials * 100) if total_trials > 0 else 0
 total_recall = len(recall_data)
 correct_recall = sum([1 for item in recall_data if item['correct']])
 recall_accuracy = (correct_recall / total_recall * 100) if total_recall > 0 else 0
+average_confidence = sum([item['confidence'] for item in recall_data]) / total_recall if total_recall > 0 else 0
 
-# Final feedback
+# Calculate mean RT for correct responses
+correct_rts = []
+for entry in thisExp.entries:
+    if entry.get('correct') == True and entry.get('rt') is not None:
+        correct_rts.append(entry['rt'])
+
+mean_rt = sum(correct_rts) / len(correct_rts) if correct_rts else 0
+
+# Final comprehensive feedback
 instruction_stim.text = f"""EXPERIMENT COMPLETE!
 
-Final Stroop Score: {total_score}
+=== STROOP TASK PERFORMANCE ===
+Overall Accuracy: {total_correct}/{total_trials} ({overall_accuracy:.1f}%)
+Mean Response Time: {mean_rt:.2f} seconds
+Final Score: {total_score} points
+
+=== MEMORY TEST PERFORMANCE ===
 Recall Accuracy: {correct_recall}/{total_recall} ({recall_accuracy:.1f}%)
+Average Confidence: {average_confidence:.2f} / 7
 
 Thank you for participating!
 
