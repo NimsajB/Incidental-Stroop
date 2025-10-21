@@ -6,6 +6,11 @@
  * JavaScript/PsychoJS version for Pavlovia
  */
 
+/**
+ * Stroop Task with Reward/Punishment and Cued Recall
+ * JavaScript/PsychoJS version for Pavlovia
+ */
+
 import { core, data, sound, util, visual, hardware } from './lib/psychojs-2021.2.3.js';
 const { PsychoJS } = core;
 const { TrialHandler, MultiStairHandler } = data;
@@ -924,4 +929,157 @@ function confidenceRoutineBegin() {
 
 function confidenceRoutineEachFrame() {
   return async function() {
-    let theseKeys = confidenceKey.getKeys({keyList: ['1', '2', '3', '4', '5', '6', '7'], waitRel
+    let theseKeys = confidenceKey.getKeys({keyList: ['1', '2', '3', '4', '5', '6', '7'], waitRelease: false});
+    if (theseKeys.length > 0) {
+      confidenceRating = parseInt(theseKeys[0].name);
+      return Scheduler.Event.NEXT;
+    }
+    return Scheduler.Event.FLIP_REPEAT;
+  };
+}
+
+function confidenceRoutineEnd() {
+  return async function() {
+    confidenceFaceImage.setAutoDraw(false);
+    confidencePromptText.setAutoDraw(false);
+    confidenceScaleText.setAutoDraw(false);
+    confidenceKey.stop();
+    
+    // Store recall data
+    recallData.push({
+      correct: window.lastRecallCorrect,
+      confidence: confidenceRating
+    });
+    
+    // Save to experiment data
+    psychoJS.experiment.addData('recall_face', currentRecallPair.face_image);
+    psychoJS.experiment.addData('recall_correct_color', currentRecallPair.ink_color);
+    psychoJS.experiment.addData('recall_word', currentRecallPair.word);
+    psychoJS.experiment.addData('recall_response_color', window.lastRecallResponseColor);
+    psychoJS.experiment.addData('recall_correct', window.lastRecallCorrect);
+    psychoJS.experiment.addData('recall_confidence', confidenceRating);
+    
+    return Scheduler.Event.NEXT;
+  };
+}
+
+// ============================================================================
+// FINAL FEEDBACK ROUTINE
+// ============================================================================
+
+let finalFeedbackText;
+let finalFeedbackKey;
+
+function finalFeedbackRoutineBegin() {
+  return async function() {
+    // Calculate overall performance metrics
+    let overallAccuracy = (total_correct / total_trials * 100).toFixed(1);
+    let totalRecall = recallData.length;
+    let correctRecall = recallData.filter(item => item.correct).length;
+    let recallAccuracy = (correctRecall / totalRecall * 100).toFixed(1);
+    let averageConfidence = (recallData.reduce((sum, item) => sum + item.confidence, 0) / totalRecall).toFixed(2);
+    
+    // Calculate mean RT for correct responses
+    let correctRTs = [];
+    for (let i = 0; i < psychoJS.experiment.entries.length; i++) {
+      let entry = psychoJS.experiment.entries[i];
+      if (entry.correct === true && entry.rt !== null && entry.rt !== undefined) {
+        correctRTs.push(entry.rt);
+      }
+    }
+    let meanRT = correctRTs.length > 0 ? (correctRTs.reduce((a, b) => a + b, 0) / correctRTs.length).toFixed(2) : 0;
+    
+    let finalMsg = `EXPERIMENT COMPLETE!\n\n=== STROOP TASK PERFORMANCE ===\nOverall Accuracy: ${total_correct}/${total_trials} (${overallAccuracy}%)\nMean Response Time: ${meanRT} seconds\nFinal Score: ${total_score} points\n\n=== MEMORY TEST PERFORMANCE ===\nRecall Accuracy: ${correctRecall}/${totalRecall} (${recallAccuracy}%)\nAverage Confidence: ${averageConfidence} / 7\n\nThank you for participating!\n\nPress SPACE to exit.`;
+    
+    finalFeedbackText = new visual.TextStim({
+      win: psychoJS.window,
+      name: 'finalFeedbackText',
+      text: finalMsg,
+      font: 'Arial',
+      units: 'pix',
+      pos: [0, 0],
+      height: 30,
+      wrapWidth: 900,
+      color: new util.Color('white')
+    });
+    
+    finalFeedbackKey = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
+    
+    finalFeedbackText.setAutoDraw(true);
+    finalFeedbackKey.start();
+    
+    return Scheduler.Event.NEXT;
+  };
+}
+
+function finalFeedbackRoutineEachFrame() {
+  return async function() {
+    let theseKeys = finalFeedbackKey.getKeys({keyList: ['space'], waitRelease: false});
+    if (theseKeys.length > 0) {
+      return Scheduler.Event.NEXT;
+    }
+    return Scheduler.Event.FLIP_REPEAT;
+  };
+}
+
+function finalFeedbackRoutineEnd() {
+  return async function() {
+    finalFeedbackText.setAutoDraw(false);
+    finalFeedbackKey.stop();
+    return Scheduler.Event.NEXT;
+  };
+}
+
+// ============================================================================
+// QUIT PSYCHOJS
+// ============================================================================
+
+function quitPsychoJS(message, isCompleted) {
+  psychoJS.experiment.nextEntry();
+  psychoJS.window.close();
+  psychoJS.quit({message: message, isCompleted: isCompleted});
+  
+  return Scheduler.Event.QUIT;
+}
+
+// Start the experiment
+psychoJS.start({
+  expName: expName,
+  expInfo: expInfo,
+  resources: [
+    // Add all your face images here
+    {name: 'faces/face1.jpg', path: 'resources/faces/face1.jpg'},
+    {name: 'faces/face2.jpg', path: 'resources/faces/face2.jpg'},
+    {name: 'faces/face3.jpg', path: 'resources/faces/face3.jpg'},
+    {name: 'faces/face4.jpg', path: 'resources/faces/face4.jpg'},
+    {name: 'faces/face5.jpg', path: 'resources/faces/face5.jpg'},
+    {name: 'faces/face6.jpg', path: 'resources/faces/face6.jpg'},
+    {name: 'faces/face7.jpg', path: 'resources/faces/face7.jpg'},
+    {name: 'faces/face8.jpg', path: 'resources/faces/face8.jpg'},
+    {name: 'faces/face9.jpg', path: 'resources/faces/face9.jpg'},
+    {name: 'faces/face10.jpg', path: 'resources/faces/face10.jpg'},
+    {name: 'faces/face11.jpg', path: 'resources/faces/face11.jpg'},
+    {name: 'faces/face12.jpg', path: 'resources/faces/face12.jpg'},
+    {name: 'faces/face13.jpg', path: 'resources/faces/face13.jpg'},
+    {name: 'faces/face14.jpg', path: 'resources/faces/face14.jpg'},
+    {name: 'faces/face15.jpg', path: 'resources/faces/face15.jpg'},
+    {name: 'faces/face16.jpg', path: 'resources/faces/face16.jpg'},
+    {name: 'faces/face17.jpg', path: 'resources/faces/face17.jpg'},
+    {name: 'faces/face18.jpg', path: 'resources/faces/face18.jpg'},
+    {name: 'faces/face19.jpg', path: 'resources/faces/face19.jpg'},
+    {name: 'faces/face20.jpg', path: 'resources/faces/face20.jpg'},
+    {name: 'faces/face21.jpg', path: 'resources/faces/face21.jpg'},
+    {name: 'faces/face22.jpg', path: 'resources/faces/face22.jpg'},
+    {name: 'faces/face23.jpg', path: 'resources/faces/face23.jpg'},
+    {name: 'faces/face24.jpg', path: 'resources/faces/face24.jpg'}
+  ]
+});
+
+psychoJS.scheduleCondition(function() { return (psychoJS.gui.dialogComponent.button === 'OK'); }, flowScheduler, dialogCancelScheduler);
+
+dialogCancelScheduler.add(quitPsychoJS, '', false);
+
+psychoJS.start({
+  expName: expName,
+  expInfo: expInfo
+});
