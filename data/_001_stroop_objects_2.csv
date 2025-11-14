@@ -1,0 +1,3 @@
+﻿thisRow.t,notes,trial_num,condition_name,condition_type,magnitude,stroop_word,ink_color,congruent,object_image,paired_word,response_key,response_color,rt,correct,points_change,total_score,participant,session,
+,,1,High Punishment,punishment,high,green,green,True,/Users/jasminbrummer/StroopMemory/resources/Objects/040.png,stunt,None,none,None,False,-10,-10,,001,
+,,2,Low Punishment,punishment,low,green,blue,False,/Users/jasminbrummer/StroopMemory/resources/Objects/218.png,stash,None,none,None,False,-2,-12,,001,

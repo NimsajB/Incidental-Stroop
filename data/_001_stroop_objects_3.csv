@@ -1,0 +1,4 @@
+﻿thisRow.t,notes,trial_num,condition_name,condition_type,magnitude,stroop_word,ink_color,congruent,object_image,paired_word,response_key,response_color,rt,correct,points_change,total_score,participant,session,
+,,1,Low Reward,reward,low,red,red,True,/Users/jasminbrummer/StroopMemory/resources/Objects/232.png,jaw,None,none,None,False,0,0,,001,
+,,2,Low Reward,reward,low,red,blue,False,/Users/jasminbrummer/StroopMemory/resources/Objects/108.png,hose,None,none,None,False,0,0,,001,
+,,3,High Reward,reward,high,green,green,True,/Users/jasminbrummer/StroopMemory/resources/Objects/155.png,strip,None,none,None,False,0,0,,001,

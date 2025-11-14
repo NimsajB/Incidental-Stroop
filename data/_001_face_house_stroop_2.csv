@@ -1,0 +1,3 @@
+﻿thisRow.t,notes,trial_num,condition_name,condition_type,magnitude,image,image_type,word,congruency,correct_response,response_key,rt,correct,points_change,total_score,participant,session,
+,,1,Low Reward,reward,low,/Users/jasminbrummer/StroopMemory/resources/Stimuli/faces/male/Google_1_Paul Horst_9_oval.jpg,face,FACE,congruent,f,f,18.902401375002228,True,2,2,,001,
+,,2,Low Punishment,punishment,low,/Users/jasminbrummer/StroopMemory/resources/Stimuli/scenes/outdoor/grayscale/seaport5.jpg,house,HOUSE,congruent,h,h,325.87939633298083,True,0,2,,001,

@@ -1,0 +1,62 @@
+10.8648 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+10.9036 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+13.1305 	DEBUG 	Fullscreen settings ignored as running in pilot mode.
+13.1317 	INFO 	Loaded monitor calibration from ['2025_10_15 10:41']
+13.2469 	INFO 	Using renderer 'Apple M4 Pro' for graphics
+13.2469 	INFO 	OpenGL version supported by driver is 2..
+13.2701 	EXP 	Created window1 = Window(allowGUI=False, allowStencil=False, autoLog=True, backendConf=UNKNOWN, backgroundFit=<method-wrapper '__getattribute__' of attributeSetter object at 0x15cab5960>, backgroundImage=<method-wrapper '__getattribute__' of attributeSetter object at 0x15cab5900>, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([0, 0, 0]), colorSpace='rgb', depthBits=8, fullscr=False, gamma=None, gammaErrorPolicy='raise', infoMsg=UNKNOWN, lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x15d044460>, multiSample=False, name='window1', numSamples=2, pos=[np.float64(356.0), np.float64(191.0)], screen=0, size=array([1600, 1200]), stencilBits=0, stereo=False, title='PsychoPy', units='height', useFBO=True, useRetina=True, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+13.2702 	EXP 	window1: backgroundImage = ''
+13.2702 	EXP 	window1: backgroundFit = 'none'
+13.2866 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.2951 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3032 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3114 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3196 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3276 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3357 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3440 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3519 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3598 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3679 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3761 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3842 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.3924 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4002 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4083 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4165 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4245 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4325 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4409 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4489 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4492 	DEBUG 	Uploading Texture Font fontname to graphics card
+13.4521 	DEBUG 	Upload of Texture Font fontname complete
+13.4634 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4717 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4799 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+13.4800 	DEBUG 	Uploading Texture Font fontname to graphics card
+13.4815 	DEBUG 	Upload of Texture Font fontname complete
+13.4825 	EXP 	window1: Attempting to measure frame rate of screen (0) ...
+13.4825 	EXP 	window1: recordFrameIntervals = False
+13.6320 	EXP 	window1: recordFrameIntervals = True
+14.4799 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+14.5012 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5131 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5237 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5337 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5430 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5518 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5599 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5680 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5760 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5838 	DEBUG 	TextBox2 loaded 1 chars with 0 blanks and 1 valid
+14.5839 	DEBUG 	Uploading Texture Font fontname to graphics card
+14.5859 	DEBUG 	Upload of Texture Font fontname complete
+15.3162 	INFO 	keyboard.Keyboard is using ptb backend.
+15.3162 	EXP 	StroopMemory_test: status = STARTED
+15.3307 	DEBUG 	Saving data for StroopMemory_test ExperimentHandler
+15.3310 	INFO 	saved data to /Users/jasminbrummer/StroopMemory/data/pilot_StroopMemory_test_2025-10-21_15h32.23.904.psydat
+15.3311 	INFO 	saved data to '/Users/jasminbrummer/StroopMemory/data/pilot_StroopMemory_test_2025-10-21_15h32.23.904.csv'
+15.3322 	WARNING 	Stopping key buffers but this could be dangerous ifother keyboards rely on the same.

@@ -1,0 +1,6 @@
+﻿thisRow.t,notes,block_num,block_name,condition_type,magnitude,trial_in_block,word,ink_color,congruent,face_image,response_key,response_color,rt,correct,points_change,total_score,participant,session,
+,,1,High Punishment,punishment,high,1,red,yellow,False,/Users/jasminbrummer/StroopMemory/resources/faces/image_0125.jpg,None,none,None,False,-10,-10,,001,
+,,1,High Punishment,punishment,high,2,red,green,False,/Users/jasminbrummer/StroopMemory/resources/faces/image_0093.jpg,None,none,None,False,-10,-20,,001,
+,,1,High Punishment,punishment,high,3,red,blue,False,/Users/jasminbrummer/StroopMemory/resources/faces/image_0364.jpg,None,none,None,False,-10,-30,,001,
+,,1,High Punishment,punishment,high,4,green,red,False,/Users/jasminbrummer/StroopMemory/resources/faces/image_0365.jpg,None,none,None,False,-10,-40,,001,
+,,1,High Punishment,punishment,high,5,blue,yellow,False,/Users/jasminbrummer/StroopMemory/resources/faces/image_0303.jpg,,,,,,,,,
